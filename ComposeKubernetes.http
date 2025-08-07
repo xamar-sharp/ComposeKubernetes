@@ -1,0 +1,6 @@
+@ComposeKubernetes_HostAddress = http://localhost:5137
+
+GET {{ComposeKubernetes_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,22 @@
+﻿version: '3'
+services:
+    db:
+        image: postgres:latest
+        environment:
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: MyPassword
+            POSTGRES_DB: Humans
+        ports:
+            - "5432:5432"
+        volumes:
+            - pgdata:/var/lib/postgresql/data
+    web:
+        build: .
+        depends_on:
+            - db
+        ports:
+            - "8080:80"
+        environment:
+            ConnectionStrings_DefaultConnection: "Server=localhost;Port=5432;Database=Humans;User Id=postgres;Password=MyPassword;"
+volumes:
+    pgdata:
